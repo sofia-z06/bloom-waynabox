@@ -1,0 +1,160 @@
+# Rapport stratégique | Bloom x Waynabox
+
+---
+
+## 1. Concept du chatbot
+
+### Nom et identité
+**Nom :** Bloom
+
+**Tagline :** *Ton compagnon de voyage surprise*
+
+**Plateforme :** Discord
+
+**Langues :** Français, Anglais, Espagnol (détection automatique)
+
+### Positionnement
+Bloom est un assistant conversationnel intégré à l'écosystème Waynabox. Son rôle est de transformer les visiteurs hésitants en acheteurs convaincus, en guidant chaque utilisateur vers le voyage surprise qui lui correspond, tout en respectant le secret de la destination, cœur du concept Waynabox.
+
+### Personnalité
+Bloom est chaleureux, rassurant et enthousiaste. Il ne force jamais l'achat, mais accompagne avec bienveillance. Il pose une question à la fois, utilise le tutoiement, et termine chaque échange par une invitation à agir.
+
+### Points de friction identifiés sur waynabox.com
+L'analyse du site révèle plusieurs obstacles au parcours d'achat :
+
+1. **Manque de réassurance** : L'utilisateur ne sait pas exactement ce qu'il va obtenir (hôtel, quartier, activités) et hésite à payer sans garantie.
+2. **Complexité des options** : Plusieurs types de voyages (Europe, Amérique, îles, cadeaux) sans guide clair pour choisir.
+3. **Absence d'accompagnement** : Le site ne propose pas d'aide contextuelle en temps réel pour répondre aux doutes.
+4. **Abandon panier** : Les utilisateurs ajoutent une box puis repartent sans finaliser, faute de réponse à leurs questions.
+5. **Parcours cadeau sous-optimisé** : La mécanique de cadeau est peu mise en avant et peu expliquée.
+
+### Cas d'usage principaux (MVP)
+
+| # | Use case | Description | Impact business |
+|---|---|---|---|
+| UC1 | Guide d'achat | L'utilisateur indique son budget, ses dates et ses préférences → Bloom recommande la bonne offre | Augmentation du taux de conversion |
+| UC2 | FAQ intelligente | Réponse instantanée aux questions sur annulation, bagages, hôtels, révélation destination | Réduction du coût support |
+| UC3 | Relance abandon panier | Détecte l'hésitation et relance avec arguments de réassurance | Récupération de revenus perdus |
+| UC4 | Parcours cadeau | Guide l'acheteur à travers la mécanique de cadeau Waynabox | Augmentation des ventes cadeau |
+| UC5 | Upsell expériences | Suggère des upgrades hôtel ou expériences locales après la réservation | Augmentation du panier moyen |
+
+### Validation business
+Bloom génère des revenus mesurables sur trois axes :
+- **Conversion directe** : chaque visiteur guidé vers une réservation représente un CA de 125€ minimum
+- **Réduction des coûts** : chaque question traitée par Bloom économise une interaction avec le support humain
+- **Panier moyen** : les suggestions d'upsell augmentent le montant moyen par commande
+
+---
+
+## 2. Stratégie marketing
+
+### 2.1 Cible principale : Persona
+
+**Profil primaire : "L'Aventurier Spontané"**
+- Âge : 25–40 ans
+- Profil : actif, urbain, adepte des voyages en couple ou entre amis
+- Comportement : navigue sur mobile, compare les offres, hésite longtemps avant d'acheter
+- Motivation principale : vivre une expérience originale à prix maîtrisé
+- Frein principal : peur de l'inconnu, manque de contrôle sur la destination
+
+**Profil secondaire : "L'Acheteur Cadeau"**
+- Âge : 25–55 ans
+- Profil : cherche un cadeau original pour un proche (anniversaire, Saint-Valentin, Noël)
+- Comportement : visite le site une fois, ne connaît pas bien le concept Waynabox
+- Motivation principale : offrir une expérience mémorable
+- Frein principal : ne comprend pas comment fonctionne la mécanique cadeau
+
+### 2.2 Besoins utilisateurs
+
+**Questions fréquentes identifiées :**
+- "Est-ce que je peux choisir ma région de départ ?"
+- "Qu'est-ce qui est inclus dans le prix ?"
+- "Que se passe-t-il si je veux annuler ?"
+- "Comment fonctionne la révélation de la destination ?"
+- "L'hôtel est de quelle catégorie ?"
+- "Je peux exclure des destinations ?"
+- "Comment offrir un voyage à quelqu'un ?"
+
+**Hésitations récurrentes :**
+- Peur de tomber sur une destination qui ne leur plaît pas
+- Incertitude sur la qualité de l'hébergement
+- Manque de confiance pour une première commande
+- Incompréhension de la mécanique "surprise"
+
+**Freins à l'achat :**
+- Absence de réponse immédiate à leurs questions = abandon
+- Trop d'options sans guide = paralysie du choix
+- Pas de réassurance visible = méfiance
+
+### 2.3 Objectifs du chatbot
+
+| Objectif | Type | Description |
+|---|---|---|
+| Conversion | Acquisition | Guider le visiteur jusqu'à l'achat en répondant à ses doutes en temps réel |
+| Fidélisation | Rétention | Accompagner le client post-achat et le réengager pour un prochain voyage |
+| Automatisation | Automation | Traiter 80% des questions support sans intervention humaine |
+| Upsell | Revenue | Proposer des expériences et upgrades pertinents au bon moment |
+| Activation cadeau | Communication | Expliquer et promouvoir la mécanique cadeau Waynabox |
+
+### 2.4 Value chain : Comment Bloom crée de la valeur
+
+```
+Visiteur arrive sur Waynabox.com
+        │
+        ▼
+[BLOOM] Message d'accueil proactif
+"Tu cherches un voyage ou un cadeau ?"
+        │
+        ├─── Voyage personnel
+        │         │
+        │         ▼
+        │    [BLOOM] Guide d'achat
+        │    Budget ? Dates ? Solo/duo ?
+        │         │
+        │         ▼
+        │    Recommandation offre ciblée
+        │    + lien direct vers la réservation
+        │         │
+        │         ▼
+        │    [BLOOM] Réassurance
+        │    Répond aux dernières questions
+        │         │
+        │         ▼
+        │    Conversion → VENTE (+125€ min)
+        │
+        ├─── Cadeau
+        │         │
+        │         ▼
+        │    [BLOOM] Explication mécanique cadeau
+        │    + recommandation selon budget
+        │         │
+        │         ▼
+        │    Conversion → VENTE CADEAU
+        │
+        └─── Hésitation / abandon
+                  │
+                  ▼
+             [BLOOM] Relance
+             Arguments de réassurance
+             + offre adaptée
+                  │
+                  ▼
+             Récupération abandon → VENTE
+```
+
+**Valeur créée à chaque étape :**
+
+| Étape | Sans Bloom | Avec Bloom | Gain |
+|---|---|---|---|
+| Accueil visiteur | Aucune interaction | Message proactif personnalisé | Engagement +30% estimé |
+| Questions FAQ | Attente support humain (24–48h) | Réponse instantanée 24h/7j | Satisfaction +, coût - |
+| Hésitation | Abandon définitif | Relance et réassurance | Récupération 10–15% abandons |
+| Post-achat | Silence | Upsell expériences | Panier moyen +15% estimé |
+| Cadeau | Parcours confus | Guidage dédié | Ventes cadeau +20% estimé |
+
+---
+
+## 3. KPIs & ROI
+
+
+## 4. Ethical assessment

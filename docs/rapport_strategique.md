@@ -259,3 +259,58 @@ ROI simplifié (hors CA, économies support seules) :
 | Juniper Research | Les chatbots e-commerce économiseront 11 milliards $ en 2023 dans le monde |
 
 ## 4. Ethical assessment
+
+## 1. Principaux risques éthiques
+Bloom présente un risque faible, mais 4 domaines nécessitent une attention particulière :
+
+1. **Vie privée & données**
+2. **Transparence (identifier clairement le bot)**
+3. **Biais algorithmiques**
+4. **Équité entre utilisateurs**
+
+---
+
+## 2. Vie Privée 
+Bloom collecte uniquement les données nécessaires : budget, dates, préférences et langue.
+
+**Garde-fous :**
+- Conservation limitée à **30 jours**
+- Données **anonymisées** (ID session aléatoire)
+- Consentement pour l’email (relance panier)
+- Bouton *“Supprimer mes données”*
+- Chiffrement en transit et au repos
+- Aucune collecte : GPS, réseaux sociaux, données sensibles ou de paiement
+
+---
+
+## 3. Transparence
+L’utilisateur doit toujours savoir qu’il parle à un bot.
+
+**Mesures :**
+- Message d’accueil explicite : *“Je suis Bloom, chatbot IA”*
+- Avatar avec badge **🤖 Bot**
+- Communication claire sur les limites
+- Transfert humain simple et visible
+
+---
+
+## 4. Biais Algorithmiques
+Objectif : garantir des recommandations impartiales.
+
+**Solutions :**
+- Au moins **3 recommandations différentes**
+- Critères visibles : budget + dates uniquement
+- Aucun favoritisme selon marge commerciale
+- Audit mensuel des écarts (langue, budget, pays)
+
+---
+
+
+## 5. Équité
+Traitement identique pour tous, sans discrimination.
+
+**Mécanismes :**
+- Même logique de recommandation pour tous budgets
+- Pas de biais linguistique ou géographique
+- Tableau de bord “Équité” pour suivi continu
+

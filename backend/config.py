@@ -1,8 +1,3 @@
-"""
-Configuration settings for Bloom backend
-Load from environment variables with sensible defaults
-"""
-
 import os
 from typing import List
 from dotenv import load_dotenv
@@ -31,17 +26,16 @@ class Settings:
     MODEL_TEMPERATURE: float = float(os.getenv("MODEL_TEMPERATURE", 0.7))
     MODEL_MAX_TOKENS: int = int(os.getenv("MODEL_MAX_TOKENS", 300))
     
-    # ==== DATABASE ====
-    # DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./bloom.db")
-    # STORAGE_TYPE: str = os.getenv("STORAGE_TYPE", "sqlite")  # sqlite, redis, or memory
     
     # ==== CORS ====
     ALLOWED_ORIGINS: List[str] = [
-        "http://localhost:3000",
-        "http://localhost:8000",
-        "http://127.0.0.1:3000",
-        "http://127.0.0.1:8000",
-    ]
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "http://localhost:8000",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:8000",
+]
     
     # For Discord integration
     if os.getenv("DISCORD_ALLOWED"):

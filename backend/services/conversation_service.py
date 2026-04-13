@@ -1,7 +1,3 @@
-"""
-Conversation Service - Manage conversation history and state
-"""
-
 import logging
 import uuid
 from datetime import datetime

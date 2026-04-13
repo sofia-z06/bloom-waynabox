@@ -1,7 +1,3 @@
-"""
-System prompts for Bloom in all supported languages
-"""
-
 SYSTEM_PROMPTS = {
     "fr": """Tu es BLOOM, l'assistant de voyage surprise de Waynabox. 
 TON BUT: Répondre de façon COURTE, AMICALE et EFFICACE (max 2-3 phrases).

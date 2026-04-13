@@ -1,7 +1,3 @@
-"""
-Groq Service - Handle API calls to Groq API
-"""
-
 import logging
 from typing import List, Dict, Optional
 from groq import Groq

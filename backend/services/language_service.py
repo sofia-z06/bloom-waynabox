@@ -1,7 +1,3 @@
-"""
-Language Service - Detect and handle language
-"""
-
 import logging
 from typing import Optional
 

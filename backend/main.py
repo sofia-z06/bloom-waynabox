@@ -1,8 +1,3 @@
-"""
-Bloom Backend - Main FastAPI Application
-Waynabox Surprise Travel Chatbot Assistant
-"""
-
 from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -30,12 +25,11 @@ app = FastAPI(
 # Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.ALLOWED_ORIGINS,
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 # Initialize services
 groq_service = GroqService(api_key=settings.GROQ_API_KEY)
 conversation_service = ConversationService()

@@ -12,7 +12,7 @@ interface BloomChatProps {
   onToggle: () => void;
 }
 
-const BACKEND_URL = 'http://localhost:8000';
+const BACKEND_URL = import.meta.env.VITE_API_URL;
 
 export function BloomChat({ isOpen, onToggle }: BloomChatProps) {
   const [messages, setMessages] = useState<Message[]>([

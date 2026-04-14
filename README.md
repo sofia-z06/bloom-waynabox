@@ -1,5 +1,7 @@
 # ELIZA | Bloom x Waynabox
 
+[![Website](https://img.shields.io/badge/Website-Live-brightgreen)](https://bloom-waynabox.netlify.app/)
+
 Chatbot intelligent pour Waynabox, une plateforme de voyages surprises. **Bloom** guide les utilisateurs vers leur voyage idéal, répond aux questions et encourage l'achat; tout en préservant le secret de la destination.
 
 ---
@@ -17,7 +19,7 @@ Chatbot intelligent pour Waynabox, une plateforme de voyages surprises. **Bloom*
 ## Description rapide
 
 1. **Bloom** : Chatbot IA multilingue (FR/EN/ES)
-2. **Landing page** : Site vitrine pour Waynabox
+2. **Landing page** : Site vitrine accessible ici : [https://bloom-waynabox.netlify.app/](https://bloom-waynabox.netlify.app/)
 3. **Chat interface** : Widget de chat web intégré
 4. **Rapport stratégique** : Document business complet
 

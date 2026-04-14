@@ -7,15 +7,8 @@ logger = logging.getLogger(__name__)
 
 
 class GroqService:
-    """Service to handle Groq API interactions"""
     
     def __init__(self, api_key: str):
-        """
-        Initialize Groq service
-        
-        Args:
-            api_key: Groq API key
-        """
         if not api_key:
             raise ValueError("Groq API key is required")
         
@@ -30,18 +23,6 @@ class GroqService:
         temperature: float = 0.7,
         max_tokens: int = 300
     ) -> str:
-        """
-        Generate response from Groq API
-        
-        Args:
-            system_prompt: System prompt for the model
-            messages: List of message dicts with 'role' and 'content'
-            temperature: Sampling temperature (0-1)
-            max_tokens: Maximum tokens in response
-            
-        Returns:
-            Generated text response
-        """
         try:
             # Run in thread pool to avoid blocking
             response = await asyncio.to_thread(
@@ -64,18 +45,6 @@ class GroqService:
         temperature: float,
         max_tokens: int
     ) -> str:
-        """
-        Synchronous call to Groq API
-        
-        Args:
-            system_prompt: System prompt
-            messages: Message history
-            temperature: Sampling temperature
-            max_tokens: Max tokens
-            
-        Returns:
-            Generated response text
-        """
         try:
             # Build message list with system prompt
             full_messages = messages.copy()
@@ -97,12 +66,6 @@ class GroqService:
             raise
     
     def _get_fallback_response(self) -> str:
-        """
-        Get fallback response when API fails
-        
-        Returns:
-            Fallback response text
-        """
         return (
             "Je suis désolé, j'ai un petit souci technique. "
             "Peux-tu réessayer dans quelques secondes ? "
@@ -110,12 +73,6 @@ class GroqService:
         )
     
     async def test_connection(self) -> bool:
-        """
-        Test connection to Groq API
-        
-        Returns:
-            True if connection successful
-        """
         try:
             response = await self.generate_response(
                 system_prompt="You are a helpful assistant.",
@@ -129,21 +86,10 @@ class GroqService:
             return False
     
     def count_tokens(self, text: str) -> int:
-        """
-        Approximate token count (rough estimate)
-        Groq uses same tokenizer as OpenAI (roughly 1 token per 4 chars)
-        
-        Args:
-            text: Text to count tokens for
-            
-        Returns:
-            Approximate token count
-        """
         return len(text) // 4
 
 
 class GroqCachedService(GroqService):
-    """Extended Groq service with caching"""
     
     def __init__(self, api_key: str):
         """Initialize with cache"""
@@ -158,19 +104,6 @@ class GroqCachedService(GroqService):
         max_tokens: int = 300,
         use_cache: bool = False
     ) -> str:
-        """
-        Generate response with optional caching
-        
-        Args:
-            system_prompt: System prompt
-            messages: Message history
-            temperature: Sampling temperature
-            max_tokens: Max tokens
-            use_cache: Whether to use cache
-            
-        Returns:
-            Generated response
-        """
         if use_cache:
             # Create cache key from user's last message
             last_user_msg = next(

@@ -8,11 +8,8 @@ from prompts import SYSTEM_PROMPTS
 logger = logging.getLogger(__name__)
 
 
-class ConversationService:
-    """Service to manage conversations"""
-    
+class ConversationService:   
     def __init__(self):
-        """Initialize conversation service"""
         # In-memory storage (for MVP)
         # TODO: Replace with database
         self.conversations: Dict[str, Conversation] = {}
@@ -25,17 +22,6 @@ class ConversationService:
         language: str = "en",
         conversation_id: Optional[str] = None
     ) -> Conversation:
-        """
-        Create a new conversation
-        
-        Args:
-            user_id: User ID
-            language: Language code (fr, en, es)
-            conversation_id: Optional custom ID
-            
-        Returns:
-            New Conversation object
-        """
         conv_id = conversation_id or str(uuid.uuid4())
         
         conversation = Conversation(
@@ -68,15 +54,6 @@ class ConversationService:
         return conversation
     
     def get_conversation(self, conversation_id: str) -> Optional[Conversation]:
-        """
-        Get conversation by ID
-        
-        Args:
-            conversation_id: Conversation ID
-            
-        Returns:
-            Conversation object or None
-        """
         return self.conversations.get(conversation_id)
     
     def get_or_create_conversation(
@@ -85,17 +62,6 @@ class ConversationService:
         conversation_id: Optional[str] = None,
         language: str = "en"
     ) -> Conversation:
-        """
-        Get existing conversation or create new one
-        
-        Args:
-            user_id: User ID
-            conversation_id: Optional conversation ID
-            language: Language code
-            
-        Returns:
-            Conversation object
-        """
         if conversation_id:
             conv = self.get_conversation(conversation_id)
             if conv:
@@ -104,39 +70,15 @@ class ConversationService:
         return self.create_conversation(user_id, language, conversation_id)
     
     def get_user_conversations(self, user_id: str) -> List[Conversation]:
-        """
-        Get all conversations for a user
-        
-        Args:
-            user_id: User ID
-            
-        Returns:
-            List of Conversation objects
-        """
         conv_ids = self.user_conversations.get(user_id, [])
         return [self.conversations[cid] for cid in conv_ids if cid in self.conversations]
     
     def save_conversation(self, conversation: Conversation) -> None:
-        """
-        Save conversation (update timestamp)
-        
-        Args:
-            conversation: Conversation to save
-        """
         conversation.updated_at = datetime.now()
         self.conversations[conversation.id] = conversation
         logger.info(f"Saved conversation {conversation.id}")
     
     def delete_conversation(self, conversation_id: str) -> bool:
-        """
-        Delete conversation
-        
-        Args:
-            conversation_id: Conversation ID
-            
-        Returns:
-            True if deleted, False if not found
-        """
         if conversation_id in self.conversations:
             del self.conversations[conversation_id]
             logger.info(f"Deleted conversation {conversation_id}")
@@ -148,16 +90,6 @@ class ConversationService:
         conversation: Conversation,
         max_exchanges: int = 5
     ) -> List[Dict[str, str]]:
-        """
-        Get conversation context for API call
-        
-        Args:
-            conversation: Conversation object
-            max_exchanges: Max number of exchanges to include
-            
-        Returns:
-            List of message dicts for API
-        """
         # Get last N exchanges (user + assistant pairs)
         messages = conversation.messages.copy()
         
@@ -169,19 +101,9 @@ class ConversationService:
 
 
 class ConversationContextManager:
-    """Manage conversation context and state"""
-    
     @staticmethod
     def detect_use_case(conversation: Conversation) -> str:
-        """
-        Detect use case from conversation
         
-        Args:
-            conversation: Conversation object
-            
-        Returns:
-            Use case code (UC1, UC2, UC3, UC4, UC5, UC6, unknown)
-        """
         if len(conversation.messages) < 2:
             return "unknown"
         
@@ -208,15 +130,6 @@ class ConversationContextManager:
     
     @staticmethod
     def extract_qualification_data(conversation: Conversation) -> Dict[str, Any]:
-        """
-        Extract qualification data from conversation
-        
-        Args:
-            conversation: Conversation object
-            
-        Returns:
-            Dictionary with extracted data
-        """
         return conversation.context.get("qualification_data", {})
     
     @staticmethod
@@ -224,13 +137,6 @@ class ConversationContextManager:
         conversation: Conversation,
         data: Dict[str, Any]
     ) -> None:
-        """
-        Update qualification data
-        
-        Args:
-            conversation: Conversation object
-            data: Data to update
-        """
         if "qualification_data" not in conversation.context:
             conversation.context["qualification_data"] = {}
         
@@ -239,26 +145,21 @@ class ConversationContextManager:
 
 # Add methods to Conversation model for convenience
 def add_conversation_methods():
-    """Add helper methods to Conversation model"""
     
     def add_message(self, role: str, content: str):
-        """Add message to conversation"""
         message = ChatMessage(role=role, content=content)
         self.messages.append(message)
     
     def get_system_prompt(self) -> str:
-        """Get system prompt for language"""
         return SYSTEM_PROMPTS.get(
             self.language,
             SYSTEM_PROMPTS.get("en", "")
         )
     
     def get_context_messages(self, max_exchanges: int = 5) -> List[Dict[str, str]]:
-        """Get context messages"""
         return ConversationService.get_context_messages(self, max_exchanges)
     
     def detect_use_case(self) -> str:
-        """Detect use case"""
         return ConversationContextManager.detect_use_case(self)
     
     # Add methods to class

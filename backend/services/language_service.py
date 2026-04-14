@@ -24,15 +24,6 @@ class LanguageDetector:
             logger.warning("langdetect not available, using fallback language detection")
     
     def detect(self, text: str) -> str:
-        """
-        Detect language from text
-        
-        Args:
-            text: Text to detect language from
-            
-        Returns:
-            Language code (fr, en, es)
-        """
         if not text or len(text) < 2:
             return "en"  # Default
         
@@ -74,15 +65,6 @@ class LanguageDetector:
     
     @staticmethod
     def _keyword_detect(text: str) -> str:
-        """
-        Fallback language detection using keywords
-        
-        Args:
-            text: Text to detect
-            
-        Returns:
-            Language code
-        """
         text_lower = text.lower()
         
         # French keywords
@@ -108,20 +90,9 @@ class LanguageDetector:
 
 
 class LanguageFormatter:
-    """Format responses according to language preferences"""
     
     @staticmethod
     def format_price(amount: float, language: str = "en") -> str:
-        """
-        Format price for language
-        
-        Args:
-            amount: Amount in euros
-            language: Language code
-            
-        Returns:
-            Formatted price string
-        """
         if language == "fr":
             return f"{amount:.0f}€"
         elif language == "es":
@@ -131,16 +102,6 @@ class LanguageFormatter:
     
     @staticmethod
     def format_number(number: int, language: str = "en") -> str:
-        """
-        Format number for language
-        
-        Args:
-            number: Number to format
-            language: Language code
-            
-        Returns:
-            Formatted number
-        """
         if language in ["fr", "es"]:
             return f"{number:,}".replace(",", " ")  # Space separator for FR/ES
         else:
@@ -148,16 +109,6 @@ class LanguageFormatter:
     
     @staticmethod
     def format_date(date_str: str, language: str = "en") -> str:
-        """
-        Format date for language
-        
-        Args:
-            date_str: Date string (ISO format)
-            language: Language code
-            
-        Returns:
-            Formatted date
-        """
         # This is simplified - in production, use proper date parsing
         date_formats = {
             "fr": "{d}/{m}/{y}",
@@ -181,28 +132,10 @@ class LanguageValidator:
     
     @classmethod
     def is_supported(cls, language: str) -> bool:
-        """
-        Check if language is supported
-        
-        Args:
-            language: Language code
-            
-        Returns:
-            True if supported
-        """
         return language.lower() in cls.SUPPORTED_LANGUAGES
     
     @classmethod
     def normalize(cls, language: str) -> str:
-        """
-        Normalize language code
-        
-        Args:
-            language: Language code (may be partial, e.g., "fr-FR")
-            
-        Returns:
-            Normalized language code
-        """
         if not language:
             return "en"
         
@@ -217,42 +150,14 @@ class LanguageValidator:
     
     @classmethod
     def get_name(cls, language: str) -> str:
-        """
-        Get language name
-        
-        Args:
-            language: Language code
-            
-        Returns:
-            Language name in English
-        """
         return cls.LANGUAGE_NAMES.get(language, "Unknown")
 
 
 # Helper functions
 def detect_language(text: str) -> str:
-    """
-    Convenience function to detect language
-    
-    Args:
-        text: Text to detect
-        
-    Returns:
-        Language code
-    """
     detector = LanguageDetector()
     return detector.detect(text)
 
 
 def format_price(amount: float, language: str = "en") -> str:
-    """
-    Convenience function to format price
-    
-    Args:
-        amount: Amount
-        language: Language code
-        
-    Returns:
-        Formatted price
-    """
     return LanguageFormatter.format_price(amount, language)
